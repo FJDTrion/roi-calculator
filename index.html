@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FJD EC100 ROI ASSESSMENT</title>
+    <title>FJD ROI ASSESSMENT</title>
+    <!-- FJD Logo Favicon -->
     <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMGVhNWU5Ii8+PHBhdGggZD0iTTMwIDMwaDQwdjEwSDMwek0zMCA1MGgzMHYxMEgzMHpNMzAgNzBoMjB2MTBIMzB6IiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPg==">
     <style>
         :root {
@@ -26,82 +27,42 @@
             --c-investment: linear-gradient(180deg, #34d399 0%, #10b981 100%);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            font-variant-numeric: tabular-nums; 
-        }
-
-        body {
-            background-color: var(--bg-base);
-            color: var(--text-primary);
-            padding: 2rem;
-            min-height: 100vh;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; }
+        body { background-color: var(--bg-base); color: var(--text-primary); padding: 2rem; min-height: 100vh; }
         .container { max-width: 1400px; margin: 0 auto; }
 
         header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--border-subtle);
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-subtle);
         }
-
-        header h1 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        header h1::before {
-            content: ""; display: inline-block; width: 4px; height: 20px;
-            background-color: var(--fjd-blue); border-radius: 2px;
-        }
+        header h1 { font-size: 1.5rem; font-weight: 600; display: flex; align-items: center; gap: 12px; }
+        header h1::before { content: ""; display: inline-block; width: 4px; height: 20px; background-color: var(--fjd-blue); border-radius: 2px; }
 
         .btn-print {
-            background: rgba(14, 165, 233, 0.1);
-            color: var(--fjd-blue);
-            border: 1px solid rgba(14, 165, 233, 0.4);
-            padding: 0.6rem 1.2rem;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
+            background: rgba(14, 165, 233, 0.1); color: var(--fjd-blue); border: 1px solid rgba(14, 165, 233, 0.4);
+            padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
         }
-
         .btn-print:hover { background: var(--fjd-blue); color: black; }
 
-        .layout-grid { display: grid; grid-template-columns: 360px 1fr; gap: 2.5rem; }
+        .layout-grid { display: grid; grid-template-columns: 380px 1fr; gap: 2.5rem; }
 
-        .panel {
-            background-color: var(--bg-panel);
-            border-radius: 12px;
-            padding: 1.5rem;
-            border: 1px solid var(--border-subtle);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
+        .panel { background-color: var(--bg-panel); border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border-subtle); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .panel-title { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.2rem; font-weight: 600;}
 
-        .panel-title { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.5rem; font-weight: 600;}
+        /* --- Dual Selector Layout --- */
+        .config-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.1rem; }
 
-        /* --- Forms --- */
         .input-group { margin-bottom: 1.1rem; }
-        .input-group label { display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.4rem; font-weight: 500;}
+        .input-group label { display: block; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.4rem; font-weight: 500;}
         .input-wrapper { position: relative; display: flex; align-items: center; }
         
         .input-wrapper input, .input-wrapper select {
             width: 100%; background: var(--bg-input); border: 1px solid var(--border-subtle);
-            color: white; padding: 0.7rem; border-radius: 6px; font-size: 0.95rem; font-weight: 500;
+            color: white; padding: 0.7rem; border-radius: 6px; font-size: 0.9rem; font-weight: 600;
             appearance: none;
         }
         .input-wrapper input:focus, .input-wrapper select:focus { outline: none; border-color: var(--fjd-blue); }
-        .input-suffix { position: absolute; right: 1rem; color: var(--text-muted); font-size: 0.8rem; pointer-events: none; }
+        .input-suffix { position: absolute; right: 0.8rem; color: var(--text-muted); font-size: 0.75rem; pointer-events: none; }
 
         .toggle-row {
             display: flex; justify-content: space-between; align-items: center;
@@ -109,68 +70,24 @@
         }
 
         /* --- Dashboard --- */
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 1rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .kpi-card {
-            background: rgba(255,255,255,0.02);
-            padding: 1.2rem;
-            border-radius: 8px;
-            border-top: 3px solid var(--border-subtle);
-        }
-        
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .kpi-card { background: rgba(255,255,255,0.02); padding: 1.2rem; border-radius: 8px; border-top: 3px solid var(--border-subtle); }
         .kpi-1 { border-top-color: var(--kpi-savings); background: rgba(16, 185, 129, 0.04); }
         .kpi-2 { border-top-color: var(--kpi-roi); background: rgba(14, 165, 233, 0.04); }
         .kpi-3 { border-top-color: var(--kpi-fuel); background: rgba(245, 158, 11, 0.04); }
         .kpi-4 { border-top-color: var(--kpi-esg); background: rgba(139, 92, 246, 0.04); }
-        
-        .kpi-label { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.5px;}
+        .kpi-label { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem; }
         .kpi-value { font-size: clamp(1.2rem, 1.8vw, 1.6rem); font-weight: 700; }
 
         /* --- Chart --- */
-        .chart-stage {
-            height: 380px;
-            position: relative;
-            margin: 2rem 0 3.5rem 80px;
-            border-bottom: 2px solid var(--text-muted);
-            display: flex;
-            justify-content: space-around;
-            align-items: flex-end;
-        }
-
-        .y-axis {
-            position: absolute; left: -85px; top: 0; bottom: 0; width: 75px;
-            display: flex; flex-direction: column; justify-content: space-between;
-            align-items: flex-end; padding-right: 10px; color: var(--text-muted); font-size: 0.8rem;
-        }
+        .chart-stage { height: 380px; position: relative; margin: 2rem 0 3.5rem 80px; border-bottom: 2px solid var(--text-muted); display: flex; justify-content: space-around; align-items: flex-end; }
+        .y-axis { position: absolute; left: -85px; top: 0; bottom: 0; width: 75px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; padding-right: 10px; color: var(--text-muted); font-size: 0.8rem; }
         .y-axis span { transform: translateY(50%); line-height: 0; }
-
-        .bar-col { 
-            position: relative; width: 150px; height: 100%; 
-            display: flex; flex-direction: column; justify-content: flex-end; align-items: center; z-index: 1;
-        }
-        
-        .bar-total { 
-            text-align: center; font-weight: 700; font-size: 1.15rem; 
-            margin-bottom: 12px; color: var(--text-primary);
-        }
-
-        .bar-stack { 
-            width: 100%; display: flex; flex-direction: column; 
-            border-radius: 6px 6px 0 0; overflow: hidden; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-        }
-        
+        .bar-col { position: relative; width: 150px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; z-index: 1; }
+        .bar-total { text-align: center; font-weight: 700; font-size: 1.1rem; margin-bottom: 12px; color: var(--text-primary); }
+        .bar-stack { width: 100%; display: flex; flex-direction: column; border-radius: 6px 6px 0 0; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
         .bar-segment { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
-        
-        .bar-segment:hover::after {
-            content: attr(data-val); position: absolute; background: #fff; color: #000; font-weight: 700; padding: 6px 12px; border-radius: 4px; z-index: 10; font-size: 0.85rem; white-space: nowrap;
-        }
-
+        .bar-segment:hover::after { content: attr(data-val); position: absolute; background: #fff; color: #000; font-weight: 700; padding: 6px 12px; border-radius: 4px; z-index: 10; font-size: 0.85rem; white-space: nowrap; }
         .bar-label { position: absolute; bottom: -3.5rem; width: 150%; text-align: center; font-size: 0.95rem; color: var(--text-secondary); font-weight: 600; line-height: 1.4; }
 
         .bg-machine { background: var(--c-machine); color: black; }
@@ -183,24 +100,16 @@
         .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--text-secondary); }
         .legend-color { width: 12px; height: 12px; border-radius: 2px; }
 
-        /* --- Print Layout Enhancements --- */
+        /* --- Footer Info --- */
         .report-extra { display: none; margin-top: 35px; padding-top: 20px; border-top: 1px solid var(--border-subtle); }
         .report-section-title { font-size: 0.9rem; color: var(--fjd-blue); font-weight: bold; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.5px; }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 3fr;
-            gap: 35px;
-        }
-
+        .footer-grid { display: grid; grid-template-columns: 2fr 3fr; gap: 35px; }
         .params-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
         .param-row { display: flex; justify-content: space-between; font-size: 0.85rem; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.05); }
-
         .benefits-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
         .benefit-item { font-size: 0.8rem; line-height: 1.5; color: var(--text-secondary); display: flex; gap: 10px; }
         .benefit-item strong { color: var(--text-primary); min-width: 140px; font-weight: 700; }
-
-        .disclaimer { margin-top: 35px; font-size: 0.65rem; color: var(--text-muted); text-align: justify; line-height: 1.4; }
+        .disclaimer { margin-top: 30px; font-size: 0.65rem; color: var(--text-muted); text-align: justify; line-height: 1.4; }
 
         @page { size: A4; margin: 10mm 15mm; } 
 
@@ -209,20 +118,15 @@
             aside, .btn-print, header span { display: none !important; }
             .layout-grid { display: block; }
             .panel { border: none; background: white; box-shadow: none; padding: 0; margin-bottom: 1.5rem; }
-            
-            /* 调整图表高度平衡页面留白 */
-            .chart-stage { height: 330px !important; margin-bottom: 4rem !important; margin-top: 1rem !important;}
-            .bar-total { font-size: 1rem !important; margin-bottom: 8px !important; }
-            
+            .chart-stage { height: 330px !important; margin-bottom: 4rem !important; }
             .report-extra { display: block; break-inside: avoid; }
             .param-row { border-bottom-color: #eee; }
             .benefit-item { color: #444; }
             .benefit-item strong { color: black; }
             .disclaimer { color: #888; border-top: 1px solid #eee; padding-top: 10px; }
             .kpi-value, .bar-total, .bar-label, .y-axis, .report-section-title { color: black !important; }
-            .legend { border-top-color: #eee; margin-top: 1.5rem; padding-top: 1.5rem;}
+            .legend { border-top-color: #eee; }
             .report-section-title { border-bottom: 2px solid #000; padding-bottom: 5px; }
-            
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
             .bg-machine { background-color: #facc15 !important; }
             .bg-operator { background-color: #3b82f6 !important; }
@@ -236,73 +140,69 @@
 
 <div class="container">
     <header>
-        <h1>FJD EC100 ROI ASSESSMENT</h1>
+        <h1>FJD ROI ASSESSMENT</h1>
         <div style="display:flex; align-items:center; gap: 15px;">
-            <span style="font-size: 0.7rem; color: var(--text-secondary);">⚠️ Please ensure 'Background graphics' is enabled for PDF Export.</span>
+            <span style="font-size: 0.7rem; color: var(--text-secondary);">⚠️ Ensure 'Background graphics' is enabled for PDF Export.</span>
             <button class="btn-print" onclick="window.print()">Export Report</button>
         </div>
     </header>
 
     <div class="layout-grid">
         <aside class="panel">
-            <h2 class="panel-title">Currency & Region</h2>
-            <div class="input-group">
-                <label>Select Currency</label>
-                <div class="input-wrapper">
-                    <select id="inp-currency" onchange="calculateROI()">
-                        <option value="EUR">EUR (€)</option>
-                        <option value="USD">USD ($)</option>
-                        <option value="AUD">AUD (A$)</option>
-                        <option value="GBP">GBP (£)</option>
-                        <option value="CAD">CAD (C$)</option>
-                    </select>
+            <h2 class="panel-title">Currency & Product System</h2>
+            <div class="config-row">
+                <div class="input-group" style="margin-bottom:0">
+                    <label>Product System</label>
+                    <div class="input-wrapper">
+                        <select id="inp-system" onchange="updateSystemDefaults()">
+                            <option value="EC100">EC100</option>
+                            <option value="EC100L">EC100L</option>
+                            <option value="EG10">EG10</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group" style="margin-bottom:0">
+                    <label>Currency</label>
+                    <div class="input-wrapper">
+                        <select id="inp-currency" onchange="calculateROI()">
+                            <option value="EUR">EUR (€)</option>
+                            <option value="USD">USD ($)</option>
+                            <option value="AUD">AUD (A$)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="CAD">CAD (C$)</option>
+                        </select>
+                    </div>
                 </div>
             </div>
+
             <div class="divider" style="height:1px; background:var(--border-subtle); margin:1.5rem 0;"></div>
             <h2 class="panel-title">1. Project Config</h2>
             <div class="input-group">
                 <label>Traditional Duration</label>
-                <div class="input-wrapper">
-                    <input type="number" id="inp-days" value="100" oninput="calculateROI()">
-                    <span class="input-suffix">Days</span>
-                </div>
+                <div class="input-wrapper"><input type="number" id="inp-days" value="100" oninput="calculateROI()"><span class="input-suffix">Days</span></div>
             </div>
             <div class="input-group">
                 <label>Hourly Machine OPEX</label>
-                <div class="input-wrapper">
-                    <input type="number" id="inp-machine-cost" value="25" oninput="calculateROI()">
-                    <span class="input-suffix cur-sym">€ / hr</span>
-                </div>
+                <div class="input-wrapper"><input type="number" id="inp-machine-cost" value="25" oninput="calculateROI()"><span class="input-suffix cur-sym">€ / hr</span></div>
             </div>
             <div class="input-group">
                 <label>Operator Wage</label>
-                <div class="input-wrapper">
-                    <input type="number" id="inp-operator-wage" value="35" oninput="calculateROI()">
-                    <span class="input-suffix cur-sym">€ / hr</span>
-                </div>
+                <div class="input-wrapper"><input type="number" id="inp-operator-wage" value="35" oninput="calculateROI()"><span class="input-suffix cur-sym">€ / hr</span></div>
             </div>
             <div class="input-group">
                 <label>Surveyor Wage</label>
-                <div class="input-wrapper">
-                    <input type="number" id="inp-surveyor-wage" value="45" oninput="calculateROI()">
-                    <span class="input-suffix cur-sym">€ / hr</span>
-                </div>
+                <div class="input-wrapper"><input type="number" id="inp-surveyor-wage" value="45" oninput="calculateROI()"><span class="input-suffix cur-sym">€ / hr</span></div>
             </div>
+
             <div class="divider" style="height:1px; background:var(--border-subtle); margin:1.5rem 0;"></div>
             <h2 class="panel-title">2. Investment</h2>
             <div class="input-group">
-                <label>EC100 CAPEX</label>
-                <div class="input-wrapper">
-                    <input type="number" id="inp-system-cost" value="18000" oninput="calculateROI()">
-                    <span class="input-suffix cur-sym">€</span>
-                </div>
+                <label id="lbl-capex-name">EC100 CAPEX</label>
+                <div class="input-wrapper"><input type="number" id="inp-system-cost" value="10000" oninput="calculateROI()"><span class="input-suffix cur-sym">€</span></div>
             </div>
             <div class="input-group">
                 <label>Efficiency Gain via 3D</label>
-                <div class="input-wrapper">
-                    <input type="number" id="inp-eff-gain" value="30" oninput="calculateROI()">
-                    <span class="input-suffix">%</span>
-                </div>
+                <div class="input-wrapper"><input type="number" id="inp-eff-gain" value="30" oninput="calculateROI()"><span class="input-suffix">%</span></div>
             </div>
             <div class="toggle-row">
                 <label style="font-size:0.8rem; font-weight:600;">Eliminate Surveyor?</label>
@@ -344,7 +244,7 @@
                         <div id="seg-3d-operator" class="bar-segment bg-operator"></div>
                         <div id="seg-3d-machine" class="bar-segment bg-machine"></div>
                     </div>
-                    <div class="bar-label" style="color:var(--fjd-blue)">With FJD<br>EC100</div>
+                    <div class="bar-label" style="color:var(--fjd-blue)" id="chart-lbl-3d">With FJD<br>EC100</div>
                 </div>
             </div>
 
@@ -364,14 +264,14 @@
                             <div class="param-row"><span>Project Duration:</span> <strong id="sum-days">100 Days</strong></div>
                             <div class="param-row"><span>Labor & Fuel Cost:</span> <strong id="sum-mo">€60/hr</strong></div>
                             <div class="param-row"><span>Efficiency Gain:</span> <strong id="sum-eff">30%</strong></div>
-                            <div class="param-row"><span>Initial Investment:</span> <strong id="sum-inv">€18,000</strong></div>
+                            <div class="param-row"><span><span id="sum-sys-name">EC100</span> Investment:</span> <strong id="sum-inv">€10,000</strong></div>
                         </div>
                     </div>
                     <div>
                         <div class="report-section-title">Strategic Value-Add</div>
                         <div class="benefits-list">
                             <div class="benefit-item"><strong>Millimeter Precision:</strong> Eliminates over-excavation and rework.</div>
-                            <div class="benefit-item"><strong>ESG Impact:</strong> Significant reduction in fuel and machine hours.</div>
+                            <div class="benefit-item"><strong>ESG Impact:</strong> Massive reduction in machine idle time and fuel.</div>
                             <div class="benefit-item"><strong>Digital Workflow:</strong> Cloud-integrated BIM and as-built records.</div>
                         </div>
                     </div>
@@ -393,6 +293,21 @@
         CAD: { locale: 'en-CA', code: 'CAD', sym: 'C$' }
     };
 
+    const systemConfigs = {
+        'EC100': { defaultPrice: 10000 },
+        'EC100L': { defaultPrice: 5000 },
+        'EG10': { defaultPrice: 4000 }
+    };
+
+    function updateSystemDefaults() {
+        const sys = document.getElementById('inp-system').value;
+        document.getElementById('inp-system-cost').value = systemConfigs[sys].defaultPrice;
+        document.getElementById('lbl-capex-name').innerText = `${sys} CAPEX`;
+        document.getElementById('chart-lbl-3d').innerHTML = `With FJD<br>${sys}`;
+        document.getElementById('sum-sys-name').innerText = sys;
+        calculateROI();
+    }
+
     function getFormatter() {
         const curKey = document.getElementById('inp-currency').value;
         const config = currencyConfigs[curKey];
@@ -408,7 +323,6 @@
         if (norm <= 1.5) stepMultiplier = 1.5;
         else if (norm <= 2) stepMultiplier = 2;
         else if (norm <= 3) stepMultiplier = 3;
-        else if (norm <= 4) stepMultiplier = 4;
         else if (norm <= 5) stepMultiplier = 5;
         else stepMultiplier = 10;
         return stepMultiplier * magnitude;
@@ -418,6 +332,8 @@
         const fmt = getFormatter();
         const curKey = document.getElementById('inp-currency').value;
         const curSym = currencyConfigs[curKey].sym;
+        const sysName = document.getElementById('inp-system').value;
+
         document.querySelectorAll('.cur-sym').forEach(el => {
             el.innerText = el.innerText.includes('/') ? `${curSym} / hr` : curSym;
         });
@@ -431,9 +347,7 @@
         const saveSurv = document.getElementById('inp-save-surveyor').checked;
 
         const hTrad = days * 8;
-        const fuelRate = 15;
-        const fuelPrice = 1.6;
-        const fuelCost = fuelRate * fuelPrice;
+        const fuelCost = 15 * 1.6;
         const cTradM = hTrad * (machineHr + fuelCost); 
         const cTradO = hTrad * operatorHr;
         const cTradS = hTrad * surveyorHr;
@@ -450,8 +364,8 @@
         const net = totalTrad - total3d;
         document.getElementById('out-net-savings').innerText = fmt.format(net);
         document.getElementById('out-roi').innerText = (systemCost > 0 ? (net/systemCost*100).toFixed(0) : 0) + '%';
-        document.getElementById('out-fuel-saved').innerText = Math.round((hTrad - h3d) * fuelRate).toLocaleString() + " L";
-        document.getElementById('out-co2-saved').innerText = ((hTrad - h3d) * fuelRate * 2.64 / 1000).toFixed(1) + " t";
+        document.getElementById('out-fuel-saved').innerText = Math.round((hTrad - h3d) * 15).toLocaleString() + " L";
+        document.getElementById('out-co2-saved').innerText = ((hTrad - h3d) * 15 * 2.64 / 1000).toFixed(1) + " t";
 
         document.getElementById('sum-days').innerText = `${days} Days`;
         document.getElementById('sum-mo').innerText = fmt.format(machineHr + operatorHr + fuelCost) + "/hr";
@@ -488,7 +402,9 @@
         });
     }
 
-    window.onload = calculateROI;
+    window.onload = function() {
+        updateSystemDefaults();
+    };
 </script>
 </body>
 </html>
